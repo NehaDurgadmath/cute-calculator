@@ -1,4 +1,10 @@
+## 💗 Cute Calculator
 
+✨ Try it here:
+https://nehadurgadmath.github.io/cute-calculator/
+
+💻 Code:
+This repo contains full source code.
 
 ## 🎨 Features
 
