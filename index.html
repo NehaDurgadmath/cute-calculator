@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>cutecalc 🌸</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ✨ Floating particles (JS fills these in) -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <!-- 🌸 TOPIC SELECTOR BAR -->
+  <div class="topic-bar">
+    <span class="topic-label">✨ mode</span>
+    <div class="topic-pills">
+      <button class="pill active" data-topic="basic"    onclick="setTopic(this)">🌸 basic</button>
+      <button class="pill"        data-topic="finance"  onclick="setTopic(this)">💰 finance</button>
+      <button class="pill"        data-topic="shopping" onclick="setTopic(this)">🛍️ shopping</button>
+      <button class="pill"        data-topic="study"    onclick="setTopic(this)">📚 study</button>
+      <button class="pill"        data-topic="bills"    onclick="setTopic(this)">🧾 bills</button>
+      <button class="pill"        data-topic="savings"  onclick="setTopic(this)">🐷 savings</button>
+    </div>
+  </div>
+
+  <!-- 🧁 MAIN LAYOUT -->
+  <main class="layout">
+
+    <!-- ══════════════ LEFT — NOTES PANEL ══════════════ -->
+    <aside class="notes-panel">
+
+      <!-- cute image slot -->
+      <div class="image-slot">
+        <img src="assets/cute-image.png" alt="cute deco" class="deco-img" onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='flex'"/>
+        <div id="imgFallback" class="img-fallback">
+          <span>🌸</span>
+          <p>add your photo<br/>to assets/cute-image.png</p>
+        </div>
+      </div>
+
+      <!-- sticky note -->
+      <div class="sticky-note">
+        <div class="sticky-header">
+          <span class="sticky-title" id="noteTitle">🌸 my little notes</span>
+          <button class="clear-note-btn" onclick="clearNote()" title="clear notes">✕</button>
+        </div>
+        <textarea
+          id="notepad"
+          class="notepad"
+          placeholder="write your cute little calculations here... 🌷&#10;&#10;e.g.&#10;☕ coffee    $4.50&#10;🍰 cake      $6.00&#10;──────────&#10;total =  $10.50"
+          spellcheck="false"
+        ></textarea>
+        <div class="note-footer">
+          <span id="noteMode">calculator notes</span>
+          <span class="note-chars" id="noteChars">0 / 500</span>
+        </div>
+      </div>
+
+      <!-- finance extra (shows only in finance mode) -->
+      <div class="finance-panel hidden" id="financePanel">
+        <p class="fin-label">💰 quick finance</p>
+        <div class="fin-row">
+          <label>income</label>
+          <input type="number" id="finIncome" placeholder="0.00" oninput="calcFinance()"/>
+        </div>
+        <div class="fin-row">
+          <label>expenses</label>
+          <input type="number" id="finExpense" placeholder="0.00" oninput="calcFinance()"/>
+        </div>
+        <div class="fin-result" id="finResult">savings: — </div>
+      </div>
+
+    </aside>
+
+    <!-- ══════════════ CENTER — CALCULATOR ══════════════ -->
+    <section class="calc-wrap">
+
+      <!-- title above calc -->
+      <div class="calc-header">
+        <p class="calc-subtitle" id="calcSubtitle">basic calculator</p>
+        <h1 class="calc-title">cutecalc <span class="title-deco">🌸</span></h1>
+      </div>
+
+      <div class="calc" id="calc">
+
+        <!-- display -->
+        <div class="display">
+          <div class="display-expr" id="expr">&nbsp;</div>
+          <div class="display-main" id="display">0</div>
+          <div class="display-mode" id="displayMode">🌸 basic</div>
+        </div>
+
+        <!-- buttons -->
+        <div class="btn-grid">
+
+          <!-- row 1: AC, +/−, %, ÷ -->
+          <button class="btn btn-fn"  data-key="AC"  onclick="calcAC()">AC</button>
+          <button class="btn btn-fn"  data-key="+/-" onclick="calcSign()">+/−</button>
+          <button class="btn btn-fn"  data-key="%"   onclick="calcPercent()">%</button>
+          <button class="btn btn-op"  data-key="/"   onclick="calcOp('/')">÷</button>
+
+          <!-- row 2 -->
+          <button class="btn btn-num" data-key="7"   onclick="calcInput('7')">7</button>
+          <button class="btn btn-num" data-key="8"   onclick="calcInput('8')">8</button>
+          <button class="btn btn-num" data-key="9"   onclick="calcInput('9')">9</button>
+          <button class="btn btn-op"  data-key="*"   onclick="calcOp('*')">×</button>
+
+          <!-- row 3 -->
+          <button class="btn btn-num" data-key="4"   onclick="calcInput('4')">4</button>
+          <button class="btn btn-num" data-key="5"   onclick="calcInput('5')">5</button>
+          <button class="btn btn-num" data-key="6"   onclick="calcInput('6')">6</button>
+          <button class="btn btn-op"  data-key="-"   onclick="calcOp('-')">−</button>
+
+          <!-- row 4 -->
+          <button class="btn btn-num" data-key="1"   onclick="calcInput('1')">1</button>
+          <button class="btn btn-num" data-key="2"   onclick="calcInput('2')">2</button>
+          <button class="btn btn-num" data-key="3"   onclick="calcInput('3')">3</button>
+          <button class="btn btn-op"  data-key="+"   onclick="calcOp('+')">+</button>
+
+          <!-- row 5 -->
+          <button class="btn btn-num btn-zero" data-key="0" onclick="calcInput('0')">0</button>
+          <button class="btn btn-num" data-key="."  onclick="calcDot()">.</button>
+          <button class="btn btn-eq"  data-key="="  onclick="calcEqual()">=</button>
+
+        </div>
+
+        <!-- backspace row -->
+        <div class="extra-row">
+          <button class="btn-back" onclick="calcBack()">⌫ backspace</button>
+          <span class="calc-msg" id="calcMsg">press a button 💕</span>
+        </div>
+
+      </div><!-- end .calc -->
+
+    </section>
+
+    <!-- ══════════════ RIGHT — QUICK TIPS ══════════════ -->
+    <aside class="tips-panel">
+      <div class="tips-card">
+        <p class="tips-title">✨ tips</p>
+        <ul class="tips-list" id="tipsList">
+          <li>press AC to clear</li>
+          <li>use ⌫ to delete</li>
+          <li>% divides by 100</li>
+          <li>+/− flips sign</li>
+          <li>keyboard works too!</li>
+        </ul>
+      </div>
+      <div class="shortcut-card">
+        <p class="tips-title">⌨️ keyboard</p>
+        <ul class="tips-list">
+          <li>0–9 → numbers</li>
+          <li>+ − * / → ops</li>
+          <li>Enter → equals</li>
+          <li>Esc → clear</li>
+          <li>Backspace → delete</li>
+        </ul>
+      </div>
+      <div class="deco-card">
+        <p class="deco-quote" id="decoQuote">"math is just counting with style 🌸"</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
